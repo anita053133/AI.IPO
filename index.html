@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 工作坊風格實驗室 - 輸入與輸出風格對照</title>
+  
+  <!-- 引入 Google Fonts 提升字體質感，Outfit 用於英數與科技感，Noto Sans TC 用於優雅的中文呈現 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  
+  <!-- 引入外部樣式表，嚴格遵守根目錄三檔案原則 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 背景動態極光光暈，為網頁增添 WOW 科技質感 -->
+  <div class="glow-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- 網頁頂部標頭區 -->
+  <header class="main-header">
+    <div class="container">
+      <div class="logo-area">
+        <span class="badge">AI WORKSHOP</span>
+        <h1>AI 輸出風格實驗室 <span>✨</span></h1>
+        <p class="subtitle">輸入是今天學到的密技，輸出則是讓別人 30 秒看懂！在這裡探索簡報、懶人包排版與 AI 生圖的實戰提示詞，一鍵帶走專屬於你的精緻風格。</p>
+      </div>
+      
+      <!-- 實時變數魔術貼面板 -->
+      <div class="global-variable-card">
+        <div class="card-header">
+          <span class="pulse-dot"></span>
+          <h3>實時變數魔術貼（點擊下方輸入，自動更新所有提示詞！）</h3>
+        </div>
+        <div class="inputs-row">
+          <div class="input-group">
+            <label for="global-theme">💡 簡報與懶人包主題 (替換 [主題])</label>
+            <input type="text" id="global-theme" value="時間管理與高效工作術" placeholder="例如：時間管理、減脂飲食、Python入門...">
+          </div>
+          <div class="input-group">
+            <label for="global-subject">🎨 畫圖描述主體 (替換 [描述主體])</label>
+            <input type="text" id="global-subject" value="一個在森林裡露營看星空的宇航員" placeholder="例如：一個充滿未來感的懸浮城市、一個在森林裡露營的太空人...">
+          </div>
+        </div>
+      </div>
+
+      <!-- 💡 講師引導心法 ＆ ⚡ AI 生圖黑魔法（新功能提示卡） -->
+      <div class="workshop-tips-panel">
+        <div class="tips-grid">
+          
+          <!-- 瑜庭的引導心法 -->
+          <div class="tip-card instructor-card">
+            <div class="tip-icon">💡</div>
+            <div class="tip-content">
+              <h4>瑜庭的工作坊引導心法</h4>
+              <p>「輸入是妳今天學到的密技，輸出則是要讓別人 30 秒看懂。學員們，你可以選擇<b>『理性網格』</b>來條列流程步驟，或是用<b>『奶油雜誌』</b>來傳遞溫馨與感性的品牌觀點！」</p>
+            </div>
+          </div>
+
+          <!-- GPT-Image 2.0 新功能黑魔法提示 -->
+          <div class="tip-card magic-card">
+            <div class="tip-icon">⚡</div>
+            <div class="tip-content">
+              <h4>AI 生圖黑魔法 (GPT-Image 2.0 實戰小指南)</h4>
+              <ul>
+                <li><b>素材貼紙一條流：</b>想要貼紙或插圖素材？指令加上 <code>Sticker sheet, multiple expressions, isolated on solid white background</code> 即可！</li>
+                <li><b>材質背景漸進替換：</b>先生成一個主體物（如木雕貓），再對話 AI：<i>「主體不變，將背景替換為奶油色系工作坊」</i>，體驗漸進式調整！</li>
+                <li><b>海報精準文字植入：</b>AI 的排版能力大幅提升，指令寫上 <code>With text written on the poster: "[學員想寫的英文]"</code> 即可生出完美海報！</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- 控制面板區：包含類別切換與搜尋 -->
+  <section class="control-panel">
+    <div class="container">
+      <div class="controls-wrapper">
+        
+        <!-- 分類切換按鈕（Tabs） -->
+        <div class="category-tabs" role="tablist">
+          <button class="tab-btn active" data-category="presentation" role="tab" aria-selected="true">
+            <span class="icon">📊</span> 簡報風格 (12)
+          </button>
+          <button class="tab-btn" data-category="infographic" role="tab" aria-selected="false">
+            <span class="icon">📝</span> 懶人包排版 (12)
+          </button>
+          <button class="tab-btn" data-category="drawing" role="tab" aria-selected="false">
+            <span class="icon">🎨</span> AI 畫圖 (12)
+          </button>
+          <button class="tab-btn" data-category="all" role="tab" aria-selected="false">
+            <span class="icon">🌌</span> 全部風格
+          </button>
+        </div>
+
+        <!-- 關鍵字搜尋列 -->
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="style-search" placeholder="輸入關鍵字篩選風格（例如：極簡、賽博朋克、溫馨...）">
+          <button id="clear-search" class="clear-btn" style="display: none;">✕</button>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- 風格展示網格區 -->
+  <main class="gallery-section">
+    <div class="container">
+      <!-- 搜尋無結果提示 -->
+      <div id="no-results" class="no-results-card" style="display: none;">
+        <span class="warning-icon">🔍🔍</span>
+        <h4>找不到符合的風格</h4>
+        <p>試試看其他關鍵字，或者點選上方的分類標籤！</p>
+      </div>
+
+      <!-- 風格卡片容器，由 script.js 動態渲染 -->
+      <div class="style-grid" id="style-cards-container">
+        <!-- 卡片將在此處生成 -->
+      </div>
+    </div>
+  </main>
+
+  <!-- 網頁頁尾 -->
+  <footer class="main-footer">
+    <div class="container">
+      <p>© 2026 AI 工作坊輸出風格實驗室 ｜ 專為學員快速上手設計的 Prompt 複製神器</p>
+      <div class="footer-tips">
+        <span>💡 <b>小提示</b>：點選任意卡片下方的「複製指令」按鈕後，即可貼到 ChatGPT、Claude 或 Midjourney / Bing 生圖使用！</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 炫彩複製成功 Toast 提示框容器 -->
+  <div id="toast-container"></div>
+
+  <!-- 引入外部邏輯腳本，嚴格遵守根目錄三檔案原則 -->
+  <script src="script.js"></script>
+</body>
+</html>

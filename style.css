@@ -1,0 +1,1718 @@
+/* ==========================================================================
+   AI 工作坊風格實驗室 - 核心樣式表 (style.css)
+   視覺風格：深色高質感、動態極光、玻璃擬態、純 CSS 藝術預覽、視覺聚焦去噪
+   ========================================================================== */
+
+/* --- 全域變數與重設 --- */
+:root {
+  --bg-color: #080b11;          /* 極致深邃黑底色 */
+  --card-bg: rgba(255, 255, 255, 0.025);  /* 更加通透的毛玻璃 */
+  --card-border: rgba(255, 255, 255, 0.04); /* 溫和的邊框 */
+  --card-hover-border: rgba(255, 255, 255, 0.15); /* 懸停時邊框發光 */
+  --text-primary: #f3f4f6;      /* 珍珠白主文字 */
+  --text-secondary: #9ca3af;    /* 曜石灰副文字 */
+  --accent-primary: #6366f1;   /* 靛藍色重點 */
+  --accent-secondary: #a855f7; /* 紫羅蘭重點 */
+  --success-color: #10b981;    /* 翡翠綠成功色 */
+  --font-sans: 'Outfit', 'Noto Sans TC', -apple-system, sans-serif;
+  --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); /* 頂級平滑過渡曲線 */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* --- 📂 視覺減噪優化：動態極光背景 (Aura Glow) --- */
+.glow-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(140px); /* 大幅模糊化，讓漸層非常柔和不晃眼 */
+  opacity: 0.06;       /* 關鍵優化：調低透明度，呈現極致深邃 */
+  mix-blend-mode: screen;
+  animation: float-around 45s infinite alternate ease-in-out;
+}
+
+/* 三個飄浮的極光光斑 */
+.blob-1 {
+  top: -10%;
+  left: 10%;
+  width: 45vw;
+  height: 45vw;
+  background: radial-gradient(circle, #3b82f6 0%, rgba(59,130,246,0) 70%);
+  animation-duration: 45s;
+}
+
+.blob-2 {
+  bottom: -10%;
+  right: 10%;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, #8b5cf6 0%, rgba(139,92,246,0) 70%);
+  animation-duration: 55s;
+  animation-delay: -10s;
+}
+
+.blob-3 {
+  top: 40%;
+  left: 50%;
+  width: 35vw;
+  height: 35vw;
+  background: radial-gradient(circle, #ec4899 0%, rgba(236,72,153,0) 70%);
+  animation-duration: 40s;
+  animation-delay: -20s;
+}
+
+@keyframes float-around {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(4%, 5%) scale(1.05); }
+  100% { transform: translate(-3%, -4%) scale(0.96); }
+}
+
+/* --- 頂部標頭區 (Header) --- */
+.main-header {
+  padding: 50px 0 20px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.logo-area {
+  margin-bottom: 24px;
+}
+
+.badge {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  padding: 6px 16px;
+  border-radius: 50px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.25);
+  text-transform: uppercase;
+}
+
+.main-header h1 {
+  font-size: 2.8rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  background: linear-gradient(to right, #ffffff, #a5b4fc, #e9d5ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.main-header h1 span {
+  display: inline-block;
+  animation: shine 2.5s infinite alternate ease-in-out;
+}
+
+@keyframes shine {
+  0% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 2px rgba(255,255,255,0.5)); }
+  100% { transform: scale(1.2) rotate(15deg); filter: drop-shadow(0 0 10px rgba(168,85,247,0.8)); }
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  max-width: 700px;
+  margin: 0 auto;
+  font-weight: 300;
+}
+
+/* --- 全域變數面板 (Global Variables Card) --- */
+.global-variable-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  padding: 24px;
+  max-width: 850px;
+  margin: 24px auto 0;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255,255,255,0.03);
+  text-align: left;
+}
+
+.global-variable-card .card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  padding-bottom: 12px;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-secondary);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent-secondary);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.6); opacity: 0.4; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.global-variable-card h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #fff;
+}
+
+.inputs-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .inputs-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.input-group label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.input-group input {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 400;
+  outline: none;
+  transition: var(--transition-smooth);
+}
+
+.input-group input:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 12px rgba(99, 102, 241, 0.2);
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* --- 💡 講師引導心法與黑魔法面板 (Workshop Tips Panel) --- */
+.workshop-tips-panel {
+  max-width: 950px;
+  margin: 30px auto 0;
+  text-align: left;
+}
+
+.tips-grid {
+  display: grid;
+  grid-template-columns: 4fr 5fr;
+  gap: 24px;
+}
+
+@media (max-width: 992px) {
+  .tips-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.tip-card {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  gap: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  transition: var(--transition-smooth);
+}
+
+.tip-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+.tip-icon {
+  font-size: 1.8rem;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.tip-content h4 {
+  font-size: 0.95rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+  letter-spacing: 0.05em;
+}
+
+/* 引導心法卡片樣式 */
+.instructor-card h4 {
+  color: #fdba74; /* 暖橘色 */
+}
+.instructor-card p {
+  font-size: 0.85rem;
+  color: #d1d5db;
+  line-height: 1.6;
+}
+.instructor-card p b {
+  color: #fff;
+  background: rgba(253, 186, 116, 0.1);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+/* 黑魔法卡片樣式 */
+.magic-card h4 {
+  color: #d8b4fe; /* 亮紫色 */
+}
+.magic-card ul {
+  list-style: none;
+}
+.magic-card li {
+  font-size: 0.8rem;
+  color: #d1d5db;
+  margin-bottom: 8px;
+  line-height: 1.5;
+  position: relative;
+  padding-left: 12px;
+}
+.magic-card li::before {
+  content: "•";
+  color: var(--accent-secondary);
+  position: absolute;
+  left: 0;
+  font-weight: bold;
+}
+.magic-card code {
+  background: rgba(0, 0, 0, 0.4);
+  color: #c084fc;
+  border: 1px solid rgba(192, 132, 252, 0.2);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: 'Outfit', monospace;
+  font-size: 0.75rem;
+}
+
+/* --- 控制面板 (Control Panel) --- */
+.control-panel {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 16px 0;
+  background: rgba(8, 11, 17, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.controls-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+/* 類別切換標籤 */
+.category-tabs {
+  display: flex;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 50px;
+  padding: 5px;
+  gap: 4px;
+}
+
+.tab-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 10px 22px;
+  border-radius: 50px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--transition-smooth);
+}
+
+.tab-btn:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.tab-btn.active {
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent-primary), rgba(139,92,246,0.8));
+  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.25);
+}
+
+/* 搜尋框 */
+.search-box {
+  position: relative;
+  flex-grow: 1;
+  max-width: 420px;
+}
+
+@media (max-width: 992px) {
+  .controls-wrapper {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .search-box {
+    max-width: 100%;
+  }
+}
+
+.search-box input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 50px;
+  padding: 12px 20px 12px 48px;
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  outline: none;
+  transition: var(--transition-smooth);
+}
+
+.search-box input:focus {
+  border-color: var(--accent-secondary);
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.12);
+}
+
+.search-icon {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.1rem;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.clear-btn {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 1rem;
+  transition: var(--transition-smooth);
+}
+
+.clear-btn:hover {
+  color: #fff;
+}
+
+/* --- 風格展示網格區 (Gallery Grid) --- */
+.gallery-section {
+  padding: 40px 0 80px;
+}
+
+.style-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 30px;
+}
+
+@media (max-width: 480px) {
+  .style-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 無搜尋結果卡片 */
+.no-results-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  padding: 60px 40px;
+  text-align: center;
+  max-width: 500px;
+  margin: 40px auto;
+}
+
+.warning-icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 20px;
+}
+
+.no-results-card h4 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+
+.no-results-card p {
+  color: var(--text-secondary);
+}
+
+/* --- 精美風格卡片主體 (Card Design) --- */
+.style-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  transition: var(--transition-smooth);
+  animation: card-appear 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes card-appear {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.style-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--card-hover-border);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(99, 102, 241, 0.1);
+}
+
+/* 卡片頭部分類標籤與標題 */
+.card-top {
+  padding: 20px 20px 14px;
+}
+
+.card-category-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  letter-spacing: 0.05em;
+}
+
+/* 各分類徽章顏色 */
+.style-card[data-type="presentation"] .card-category-badge {
+  background: rgba(99, 102, 241, 0.12);
+  color: #a5b4fc;
+  border: 1px solid rgba(99, 102, 241, 0.25);
+}
+
+.style-card[data-type="infographic"] .card-category-badge {
+  background: rgba(168, 85, 247, 0.12);
+  color: #d8b4fe;
+  border: 1px solid rgba(168, 85, 247, 0.25);
+}
+
+.style-card[data-type="drawing"] .card-category-badge {
+  background: rgba(236, 72, 153, 0.12);
+  color: #fbcfe8;
+  border: 1px solid rgba(236, 72, 153, 0.25);
+}
+
+.style-card h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.style-card .card-description {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  height: 40px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* --- 關鍵核心：風格的純 CSS 風格模擬預覽圖 (CSS Art Visualizers) --- */
+.visual-preview {
+  height: 160px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background-color: #111520; /* 預覽框預設深色底色 */
+  border-top: 1px solid rgba(255,255,255,0.03);
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  
+  /* 📂 視覺減噪優化：常態下套用去飽和與亮度調整，消除滿版卡片的雜亂感 */
+  filter: grayscale(45%) brightness(0.78) contrast(0.95);
+  transition: var(--transition-smooth);
+}
+
+/* 懸停在卡片上時，預覽圖完美活化，展現原本耀眼的漸層色彩與藝術細節 */
+.style-card:hover .visual-preview {
+  filter: grayscale(0%) brightness(1.05) contrast(1.02);
+}
+
+/* == 簡報與結構化風格預覽 (Presentation & Structured Styles) == */
+
+/* 1. 科技極簡風 */
+.preview-ppt-tech {
+  background: #0d0d0d;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+}
+.preview-ppt-tech::before {
+  content: "";
+  width: 25px;
+  height: 5px;
+  background-color: #00ff66; /* 亮綠色極簡指示條 */
+  border-radius: 2px;
+}
+.preview-ppt-tech::after {
+  content: "TECH MINIMALIST\A● Slide 01 / Bold Idea";
+  white-space: pre-wrap;
+  font-family: 'Outfit', sans-serif;
+  color: #444;
+  font-size: 8px;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+}
+
+/* 2. 孟菲斯活力風 */
+.preview-ppt-memphis {
+  background-color: #ffd60a; /* 明黃底色 */
+  background-image: 
+    radial-gradient(#000 10%, transparent 11%),
+    radial-gradient(#000 10%, transparent 11%);
+  background-size: 10px 10px;
+  background-position: 0 0, 5px 5px;
+}
+.preview-ppt-memphis::before {
+  content: "";
+  position: absolute;
+  width: 45px;
+  height: 45px;
+  background-color: #ff007f; /* 亮粉色圓形 */
+  border: 3px solid #000;
+  border-radius: 50%;
+  top: 35px;
+  left: 40px;
+  box-shadow: 4px 4px 0 #000;
+}
+.preview-ppt-memphis::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 25px solid transparent;
+  border-right: 25px solid transparent;
+  border-bottom: 45px solid #00f0ff; /* 藍色三角形 */
+  top: 30px;
+  right: 50px;
+  filter: drop-shadow(4px 4px 0 #000);
+}
+
+/* 3. 莫蘭迪優雅風 */
+.preview-ppt-morandi {
+  background-color: #dfd7cc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.preview-ppt-morandi::before {
+  content: "";
+  width: 60px;
+  height: 100px;
+  background-color: #bfa89e; /* 灰粉 */
+  border-radius: 30px 30px 0 0;
+  opacity: 0.95;
+}
+.preview-ppt-morandi::after {
+  content: "";
+  width: 60px;
+  height: 70px;
+  background-color: #8fa09f; /* 灰藍 */
+  border-radius: 30px 30px 30px 30px;
+  opacity: 0.9;
+  margin-top: 30px;
+}
+
+/* 4. 霓虹賽博朋克 */
+.preview-ppt-cyberpunk {
+  background: #040406;
+  background-image: 
+    linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+  background-size: 15px 15px;
+}
+.preview-ppt-cyberpunk::before {
+  content: "";
+  position: absolute;
+  width: 140px;
+  height: 2px;
+  background: linear-gradient(90deg, #ff007f, #00f0ff);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-15deg);
+  box-shadow: 0 0 10px #ff007f;
+}
+.preview-ppt-cyberpunk::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #00f0ff;
+  box-shadow: 0 0 8px #00f0ff;
+  top: 30px;
+  left: 40px;
+  transform: rotate(45deg);
+}
+
+/* 5. 復古學院風 */
+.preview-ppt-retro {
+  background-color: #f2e6d0;
+  border: 12px solid #f2e6d0;
+}
+.preview-ppt-retro::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 1px solid #2d4a3e;
+  position: relative;
+}
+.preview-ppt-retro::after {
+  content: "📖  CLASSICAL STUDY";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Times New Roman', serif;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  color: #2d4a3e;
+}
+
+/* 6. 瑞士國際主義 */
+.preview-ppt-swiss {
+  background-color: #f3f3f3;
+  padding: 16px;
+}
+.preview-ppt-swiss::before {
+  content: "";
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  background-color: #e61c24;
+  top: 16px;
+  right: 16px;
+}
+.preview-ppt-swiss::after {
+  content: "SWISS\nMODERN\n1950";
+  white-space: pre;
+  font-family: 'Outfit', Arial, sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: #000;
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+}
+
+/* 7. 溫慢手繪風 */
+.preview-ppt-handdrawn {
+  background-color: #faf8f5;
+}
+.preview-ppt-handdrawn::before {
+  content: "";
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  border: 2px dashed #fca5a5;
+  border-radius: 53% 47% 52% 48% / 47% 53% 48% 52%;
+  top: 30px;
+  left: 50px;
+}
+.preview-ppt-handdrawn::after {
+  content: "";
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  border: 2px dashed #86efac;
+  border-radius: 48% 52% 45% 55% / 52% 48% 55% 45%;
+  top: 60px;
+  left: 90px;
+}
+
+/* 8. 深色系玻璃擬態 */
+.preview-ppt-glass {
+  background: linear-gradient(135deg, #0f172a, #3b0764);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.preview-ppt-glass::before {
+  content: "";
+  width: 150px;
+  height: 80px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+/* 9. 日式侘寂禪風 */
+.preview-ppt-wabisabi {
+  background-color: #eae7e1;
+}
+.preview-ppt-wabisabi::before {
+  content: "";
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  background-color: #3a3835;
+  border-radius: 50%;
+  bottom: 20px;
+  right: 30px;
+}
+.preview-ppt-wabisabi::after {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 1px;
+  background-color: #a8a29e;
+  top: 50px;
+  left: 20px;
+  transform: rotate(-10deg);
+}
+
+/* 10. 包浩斯工業風 */
+.preview-ppt-bauhaus {
+  background-color: #c9cccf;
+  padding: 10px;
+}
+.preview-ppt-bauhaus::before {
+  content: "";
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  background: conic-gradient(#e11d48 25%, #facc15 25% 50%, #2563eb 50% 75%, #000 75%);
+  border-radius: 50%;
+  top: 40px;
+  left: 40px;
+}
+.preview-ppt-bauhaus::after {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 12px;
+  background-color: #000;
+  top: 50px;
+  left: -20px;
+  transform: rotate(25deg);
+}
+
+/* 新增 11. 概念教學圖示步驟拆解 (preview-ppt-diagram) */
+.preview-ppt-diagram {
+  background-color: #1e293b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px;
+}
+.preview-ppt-diagram::before,
+.preview-ppt-diagram::after {
+  content: "";
+  width: 55px;
+  height: 70px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.preview-ppt-diagram::before {
+  background-image: linear-gradient(90deg, #3b82f6 40%, transparent 40%);
+  background-size: 100% 8px;
+  background-repeat: no-repeat;
+  background-position: 8px 10px;
+}
+.preview-ppt-diagram::after {
+  background-image: linear-gradient(90deg, #10b981 60%, transparent 60%);
+  background-size: 100% 8px;
+  background-repeat: no-repeat;
+  background-position: 8px 10px;
+}
+
+/* 新增 12. 立體等角投影微縮科技風 (preview-ppt-isometric) */
+.preview-ppt-isometric {
+  background-color: #0a0e1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.preview-ppt-isometric::before {
+  content: "";
+  width: 60px;
+  height: 60px;
+  background: #4f46e5;
+  transform: rotateX(60deg) rotateZ(-45deg); /* 立體 3D Isometric */
+  transform-style: preserve-3d;
+  box-shadow: 
+    -20px 20px 0 #312e81, /* 厚度側面 */
+    -21px 21px 20px rgba(0,0,0,0.6), /* 物體投影 */
+    0 0 15px rgba(99,102,241,0.5); /* 發光 */
+  border: 2px solid #818cf8;
+}
+
+
+/* == 懶人包排版風格預覽 (Infographic Styles Preview) == */
+
+/* 11. 四格情境故事網格 */
+.preview-info-comic {
+  background-color: #fff;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 4px;
+  padding: 8px;
+}
+.preview-info-comic .comic-panel {
+  border: 1.5px solid #000;
+  background-color: #fef08a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+.preview-info-comic .panel-1 { background-color: #fee2e2; }
+.preview-info-comic .panel-2 { background-color: #e0f2fe; }
+.preview-info-comic .panel-3 { background-color: #dcfce7; }
+.preview-info-comic .panel-4 { background-color: #fef08a; position: relative; }
+.preview-info-comic .panel-4::after {
+  content: "✨";
+  font-size: 16px;
+  animation: pulse 1s infinite;
+}
+
+/* 12. 三段式極簡海報 */
+.preview-info-flow {
+  background-color: #0f172a;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 10px;
+}
+.preview-info-flow::before {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 100px;
+  background: dashed rgba(255,255,255,0.2);
+}
+.preview-info-flow .flow-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  border: 2px solid #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: bold;
+  color: #fff;
+  z-index: 1;
+}
+.preview-info-flow .dot-2 { background: var(--accent-secondary); }
+.preview-info-flow .dot-3 { background: var(--success-color); }
+
+/* 13. 左右對照 VS 排版 */
+.preview-info-vs {
+  background: linear-gradient(90deg, #374151 50%, #10b981 50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.preview-info-vs::after {
+  content: "VS";
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: 16px;
+  color: #000;
+  background-color: #fff;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* 14. 快問快答卡片排版 */
+.preview-info-qa {
+  background-color: #111827;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  justify-content: center;
+}
+.preview-info-qa .qa-bar {
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  font-size: 10px;
+  font-weight: 700;
+}
+.preview-info-qa .qa-q {
+  background-color: #ef4444;
+  color: #fff;
+  width: 80%;
+}
+.preview-info-qa .qa-a {
+  background-color: #3b82f6;
+  color: #fff;
+  width: 90%;
+  align-self: flex-end;
+}
+
+/* 15. 中心發散知識地圖 */
+.preview-info-mind {
+  background-color: #0d0e12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.preview-info-mind .mind-center {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: var(--accent-secondary);
+  box-shadow: 0 0 15px var(--accent-secondary);
+  z-index: 2;
+}
+.preview-info-mind .mind-node {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--accent-primary);
+}
+.preview-info-mind .n-1 { top: 30px; left: 100px; }
+.preview-info-mind .n-2 { bottom: 30px; right: 100px; }
+.preview-info-mind .n-3 { top: 100px; right: 80px; }
+.preview-info-mind .n-4 { bottom: 100px; left: 80px; }
+.preview-info-mind svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* 16. 萌系插畫科普圖 */
+.preview-info-cute {
+  background-color: #fdf2f8;
+  background-image: radial-gradient(#fbcfe8 20%, transparent 20%);
+  background-size: 12px 12px;
+}
+.preview-info-cute::before {
+  content: "";
+  position: absolute;
+  width: 50px;
+  height: 40px;
+  background-color: #f472b6;
+  border-radius: 20px 20px 10px 10px;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.preview-info-cute::after {
+  content: "✨ Spark!";
+  position: absolute;
+  top: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #fff;
+  border: 1.5px solid #db2777;
+  border-radius: 20px;
+  font-size: 8px;
+  font-weight: bold;
+  color: #db2777;
+  padding: 2px 8px;
+}
+
+/* 17. 極簡粗黑條條列清單 */
+.preview-info-list {
+  background-color: #18181b;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: center;
+}
+.preview-info-list .list-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.preview-info-list .list-check {
+  color: #f97316;
+  font-weight: 900;
+  font-size: 12px;
+  text-shadow: 0 0 6px #f97316;
+}
+.preview-info-list .list-line {
+  height: 6px;
+  background-color: #3f3f46;
+  border-radius: 3px;
+  flex-grow: 1;
+}
+
+/* 18. 工具九宮格精緻網格 */
+.preview-info-grid {
+  background-color: #09090b;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 12px;
+}
+.preview-info-grid .grid-cell {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 10px;
+  padding: 8px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.preview-info-grid .grid-cell::before {
+  content: "⭐";
+  font-size: 10px;
+}
+.preview-info-grid .grid-cell::after {
+  content: "";
+  width: 25px;
+  height: 5px;
+  background-color: #3b82f6;
+  border-radius: 2px;
+}
+
+/* 19. 垂直時間軸里程碑 */
+.preview-info-timeline {
+  background-color: #020617;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 20px;
+}
+.preview-info-timeline::before {
+  content: "";
+  position: absolute;
+  height: 2px;
+  width: 80%;
+  background: linear-gradient(90deg, transparent, #6366f1, transparent);
+}
+.preview-info-timeline .time-node {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: #fff;
+  border: 3px solid #6366f1;
+  box-shadow: 0 0 10px #6366f1;
+  position: relative;
+  animation: waves-glow 2s infinite ease-in-out;
+}
+.preview-info-timeline .node-2 { animation-delay: 0.6s; }
+.preview-info-timeline .node-3 { animation-delay: 1.2s; }
+
+/* 20. 滿版金句視覺震撼 */
+.preview-info-bleed {
+  background-color: #dc2626;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.preview-info-bleed::before {
+  content: "“ BIG IDEA ”";
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: 24px;
+  letter-spacing: 0.05em;
+  color: rgba(255,255,255,0.15);
+  position: absolute;
+}
+.preview-info-bleed::after {
+  content: "";
+  width: 40px;
+  height: 2px;
+  background-color: #fff;
+  margin-top: 40px;
+}
+
+/* 新增 21. 奶油現代雜誌風模板背景 (preview-info-cream) */
+.preview-info-cream {
+  background-color: #f7f2ea; /* 奶油暖底色 */
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.preview-info-cream::before {
+  content: "";
+  width: 50px;
+  height: 50px;
+  background-color: #e5dcd0; /* 溫柔低飽和圓弧色塊 */
+  border-radius: 50% 50% 0 50%;
+  align-self: flex-end;
+}
+.preview-info-cream::after {
+  content: "";
+  width: 70%;
+  height: 2px;
+  background-color: #bcaaa4; /* 極細對齊引導線 */
+}
+
+/* 新增 22. 可愛手繪手帳貼紙素材 (preview-info-sticker) */
+.preview-info-sticker {
+  background-color: #f3f4f6;
+  background-image: 
+    linear-gradient(#e5e7eb 1px, transparent 1px),
+    linear-gradient(90deg, #e5e7eb 1px, transparent 1px);
+  background-size: 15px 15px; /* 筆記型格線紙 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.preview-info-sticker::before {
+  content: "💡";
+  font-size: 14px;
+  background-color: #fff;
+  border: 1.5px dashed #4b5563; /* 可愛裁切虛線 */
+  padding: 6px;
+  border-radius: 8px;
+  transform: rotate(-10deg);
+}
+.preview-info-sticker::after {
+  content: "➜";
+  font-size: 14px;
+  color: #db2777;
+  background-color: #fff;
+  border: 1.5px dashed #db2777;
+  padding: 4px 8px;
+  border-radius: 50px;
+  transform: rotate(15deg);
+}
+
+
+/* == 畫圖風格預覽 (Image Generation Styles Preview) == */
+
+/* 23. 3D 黏土風 */
+.preview-art-clay {
+  background: linear-gradient(135deg, #bae6fd, #e0f2fe);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.preview-art-clay::before {
+  content: "";
+  width: 60px;
+  height: 60px;
+  background-color: #fbbf24;
+  border-radius: 50%;
+  box-shadow: 
+    inset -10px -10px 15px rgba(180, 83, 9, 0.4),
+    inset 8px 8px 10px rgba(255, 255, 255, 0.6),
+    0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* 24. 溫馨水彩插畫 */
+.preview-art-watercolor {
+  background-color: #fefaf0;
+  background-image: 
+    radial-gradient(circle at 30% 30%, rgba(244,63,94,0.4) 0%, transparent 60%),
+    radial-gradient(circle at 70% 60%, rgba(56,189,248,0.4) 0%, transparent 60%),
+    radial-gradient(circle at 50% 40%, rgba(250,204,21,0.3) 0%, transparent 50%);
+  filter: contrast(1.1) saturate(1.2);
+}
+
+/* 25. 賽博朋克立體像素 */
+.preview-art-voxel {
+  background-color: #0e051d;
+}
+.preview-art-voxel::before {
+  content: "";
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background-color: #00ffff;
+  top: 60px;
+  left: 70px;
+  box-shadow: 
+    0 0 10px #00ffff,
+    30px -20px 0 #ff007f, 30px -20px 10px #ff007f,
+    60px 10px 0 #a855f7, 60px 10px 10px #a855f7;
+}
+
+/* 26. 日系動漫新海誠風 */
+.preview-art-anime {
+  background: linear-gradient(to top, #ff7e5f, #feb47b, #7652c6, #1c1547);
+  position: relative;
+}
+.preview-art-anime::before {
+  content: "";
+  position: absolute;
+  width: 130px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 40px;
+  filter: blur(8px);
+  bottom: 20px;
+  left: 20px;
+}
+.preview-art-anime::after {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 50px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 30px;
+  filter: blur(6px);
+  bottom: 40px;
+  right: 30px;
+}
+
+/* 27. 蒸汽波超現實 */
+.preview-art-vaporwave {
+  background: linear-gradient(180deg, #ff7bf2 0%, #ff9e22 100%);
+}
+.preview-art-vaporwave::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 50px;
+  bottom: 0;
+  background: 
+    linear-gradient(rgba(0, 255, 240, 0.3) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 240, 0.3) 1px, transparent 1px);
+  background-size: 12px 12px;
+  transform: perspective(40px) rotateX(60deg);
+}
+.preview-art-vaporwave::after {
+  content: "🗿";
+  font-size: 40px;
+  position: absolute;
+  top: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 0 10px rgba(0,255,240,0.5));
+}
+
+/* 28. 紙雕立體藝術 */
+.preview-art-papercut {
+  background-color: #3b0764;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.preview-art-papercut .paper-layer-1 {
+  width: 120px;
+  height: 120px;
+  background-color: #6b21a8;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+}
+.preview-art-papercut .paper-layer-2 {
+  width: 85px;
+  height: 85px;
+  background-color: #a855f7;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.5);
+}
+.preview-art-papercut .paper-layer-3 {
+  width: 50px;
+  height: 50px;
+  background-color: #fdeb1d;
+  border-radius: 50%;
+  box-shadow: 
+    0 4px 8px rgba(0,0,0,0.5),
+    0 0 20px rgba(253,235,29,0.8);
+}
+
+/* 29. 現代浮世繪 */
+.preview-art-ukiyoe {
+  background-color: #be123c;
+}
+.preview-art-ukiyoe::before {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  border-top-color: transparent;
+  border-left-color: transparent;
+  top: 50px;
+  left: 30px;
+  transform: rotate(-45deg);
+}
+.preview-art-ukiyoe::after {
+  content: "🌊";
+  font-size: 28px;
+  position: absolute;
+  top: 30px;
+  right: 40px;
+}
+
+/* 30. 水墨寫意國風 */
+.preview-art-ink {
+  background-color: #e5e5e5;
+}
+.preview-art-ink::before {
+  content: "";
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle, #000 0%, rgba(0,0,0,0) 70%);
+  filter: blur(10px);
+  top: 30px;
+  left: 40px;
+  opacity: 0.7;
+}
+.preview-art-ink::after {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 8px;
+  background-color: #000;
+  border-radius: 50% 0 50% 0;
+  transform: rotate(-15deg);
+  top: 80px;
+  left: 60px;
+}
+
+/* 31. 極簡向量扁平插畫 */
+.preview-art-vector {
+  background-color: #a7f3d0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  padding-bottom: 20px;
+}
+.preview-art-vector::before {
+  content: "";
+  width: 40px;
+  height: 40px;
+  background-color: #f43f5e;
+  border-radius: 50%;
+}
+.preview-art-vector::after {
+  content: "";
+  width: 40px;
+  height: 60px;
+  background-color: #6366f1;
+  border-radius: 10px 10px 0 0;
+}
+
+/* 32. 寫實微縮模型 */
+.preview-art-miniature {
+  background: linear-gradient(135deg, #22c55e, #eab308);
+  filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.preview-art-miniature::before {
+  content: "🚗 🏡 🌳";
+  font-size: 24px;
+  filter: blur(0px) !important;
+  background: rgba(255,255,255,0.1);
+  padding: 4px 16px;
+  border-radius: 20px;
+}
+
+/* 新增 33. 願景板與顯化背影 (preview-art-vision) */
+.preview-art-vision {
+  background: linear-gradient(to top, #ff7e5f, #feb47b); /* 耀眼日落 */
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+.preview-art-vision::before {
+  content: "";
+  width: 45px;
+  height: 40px;
+  background-color: #0b0f19; /* 人類背影剪影 */
+  border-radius: 20px 20px 0 0;
+  z-index: 2;
+}
+.preview-art-vision::after {
+  content: "🌅";
+  font-size: 36px;
+  position: absolute;
+  top: 25px;
+  animation: pulse 2s infinite ease-in-out;
+}
+
+/* 新增 34. 故事分鏡電影感膠卷 (preview-art-storyboard) */
+.preview-art-storyboard {
+  background-color: #09090b;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 10px;
+  background-image: 
+    repeating-linear-gradient(90deg, #fff 0, #fff 4px, transparent 4px, transparent 12px), /* 膠卷孔洞 */
+    repeating-linear-gradient(90deg, #fff 0, #fff 4px, transparent 4px, transparent 12px);
+  background-size: 100% 4px, 100% 4px;
+  background-position: 0 6px, 0 150px;
+  background-repeat: no-repeat;
+}
+.preview-art-storyboard .story-cell {
+  width: 42px;
+  height: 60px;
+  border: 1px solid #3f3f46;
+  background: #18181b;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.preview-art-storyboard .story-cell::before {
+  content: "✏️";
+  font-size: 10px;
+  opacity: 0.5;
+}
+
+/* 新增 35. 溫暖針織羊毛氈 (preview-art-knitted) */
+.preview-art-knitted {
+  background-color: #fda4af;
+  /* 交叉編織線條，模擬毛線網格紋理 */
+  background-image: 
+    linear-gradient(rgba(255,255,255,0.2) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(255,255,255,0.2) 2px, transparent 2px);
+  background-size: 8px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.preview-art-knitted::before {
+  content: "🐑";
+  font-size: 32px;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.15)) blur(0.4px); /* 模擬羊毛微毛茸茸質感 */
+}
+
+
+/* --- 卡片內容與指令複製區 --- */
+.card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+/* 提示詞預覽包裝盒 */
+.prompt-box {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+  position: relative;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* 實時變數高亮效果 */
+.prompt-box pre {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  word-break: break-all;
+  line-height: 1.6;
+}
+
+.prompt-box mark {
+  background: linear-gradient(120deg, rgba(99, 102, 241, 0.35) 0%, rgba(168, 85, 247, 0.35) 100%);
+  color: #fff;
+  border-bottom: 1.5px dashed var(--accent-secondary);
+  font-weight: 700;
+  padding: 0 4px;
+  border-radius: 4px;
+  transition: var(--transition-smooth);
+}
+
+.prompt-box mark.highlight-change {
+  animation: mark-flash 0.8s ease-out;
+}
+
+@keyframes mark-flash {
+  0% { background: rgba(168, 85, 247, 0.8); transform: scale(1.05); }
+  100% { background: rgba(168, 85, 247, 0.35); transform: scale(1); }
+}
+
+/* 複製與卡片底部按鈕 */
+.card-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-copy {
+  flex-grow: 1;
+  background: linear-gradient(135deg, var(--accent-primary), rgba(139,92,246,0.8));
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 12px;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.2);
+  transition: var(--transition-smooth);
+}
+
+.btn-copy:hover {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+}
+
+.btn-copy:active {
+  transform: scale(0.96);
+}
+
+/* --- Toast 成功提示氣泡 (Toast Message) --- */
+#toast-container {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast {
+  background: rgba(16, 185, 129, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-weight: 700;
+  padding: 14px 28px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25), 0 0 15px rgba(16, 185, 129, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: toast-in-out 3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes toast-in-out {
+  0% { opacity: 0; transform: translateY(20px) scale(0.9); }
+  15% { opacity: 1; transform: translateY(0) scale(1); }
+  85% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-20px) scale(0.9); }
+}
+
+/* --- 頁尾 (Footer) --- */
+.main-footer {
+  text-align: center;
+  padding: 60px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  background: rgba(0, 0, 0, 0.2);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.footer-tips {
+  margin-top: 14px;
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.015);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  padding: 8px 20px;
+  border-radius: 10px;
+  color: var(--text-primary);
+  max-width: 90%;
+}
